@@ -1,0 +1,811 @@
+/* ==========================================================================
+   SUPER BÁRBARA BROS 3.0 - ARQUIVO DE ESTILOS COMPLETO (UX MOBILE-FIRST)
+   ========================================================================== */
+
+:root {
+    --mario-sky: #5c94fc;
+    --mario-grass: #4caf50;
+    --mario-dark-grass: #388e3c;
+    --mario-brick: #b84418;
+    --castle-dark: #1a1a1a;
+    --castle-floor-light: #e0e0e0;
+    --castle-floor-dark: #424242;
+    --retro-gold: #ffd700;
+    --retro-pink: #ff4081;
+    --retro-red: #e52521;
+}
+
+/* --- CONFIGURAÇÕES GLOBAIS E RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.black-bg {
+    background-color: #000;
+    justify-content: center;
+}
+
+/* --- FONTES E BOTÕES RETRÔ --- */
+.pixel-font {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    line-height: 1.6;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.btn-retro {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    background-color: var(--mario-brick);
+    color: #fff;
+    border: 3px solid #fff;
+    padding: 15px 25px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #000;
+    border-radius: 4px;
+    transition: transform 0.1s;
+}
+
+.btn-retro:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+/* --- CONTROLES DPAD AVANÇAR (ZONA SEGURA MOBILE) --- */
+.dpad-container {
+    width: 100%;
+    padding: 20px 15px 35px 15px; 
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+}
+
+.dpad-btn {
+    width: 90%;
+    max-width: 450px;
+    height: 65px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    background-color: #4caf50;
+    color: #fff;
+    border: 4px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 0 #2e7d32, 0 10px 20px rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 0 #1b5e20;
+    cursor: pointer;
+}
+
+.dpad-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #2e7d32;
+}
+
+.dpad-btn:disabled {
+    background-color: #757575;
+    box-shadow: 0 4px 0 #424242;
+    text-shadow: none;
+    opacity: 0.6;
+}
+
+/* --- TELA 2: FASE DAS ESTRELAS (CENÁRIO DO MARIO) --- */
+.bg-mario {
+    background: linear-gradient(to bottom, #5c94fc 0%, #b8e8fc 100%);
+}
+
+.parallax-sky {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    height: 80px;
+    background-image: radial-gradient(#fff 20%, transparent 20%), radial-gradient(#fff 20%, transparent 20%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    opacity: 0.3;
+}
+
+.parallax-hills {
+    position: absolute;
+    bottom: 140px;
+    width: 200%;
+    height: 60px;
+    background-image: linear-gradient(135deg, #a1db58 25%, transparent 25%), linear-gradient(225deg, #a1db58 25%, transparent 25%);
+    background-size: 80px 120px;
+    opacity: 0.7;
+}
+
+#stars-hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-family: 'Press Start 2P', cursive;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    font-size: 12px;
+    z-index: 90;
+}
+
+#game-world {
+    position: absolute;
+    bottom: 140px; 
+    width: 100vw;
+    height: 150px;
+}
+
+/* --- O CASTELO NO HORIZONTE --- */
+.world-castle {
+    position: absolute;
+    right: 10vw;
+    bottom: 0px;
+    width: 100px;
+    height: 100px;
+    background-color: #78909c;
+    border: 4px solid #37474f;
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.2);
+    transform: scale(0.3); 
+    transform-origin: bottom center;
+    transition: transform 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+.world-castle::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 10px;
+    width: 25px;
+    height: 25px;
+    background-color: #546e7a;
+    border: 4px solid #37474f;
+}
+
+.world-castle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+    width: 30px;
+    height: 40px;
+    background-color: #212121;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.castle-approach {
+    transform: scale(3.5) translateX(-40px) !important;
+    opacity: 0.8;
+    transition: transform 2.5s ease-in-out, opacity 2.5s;
+}
+
+/* --- ELEMENTOS DE JOGO E ANIMAÇÕES --- */
+.char-sprite {
+    position: absolute;
+    left: 12vw;
+    bottom: 0;
+    width: 55px;
+    height: 70px;
+    transition: left 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 50;
+}
+
+.svg-char {
+    width: 100%;
+    height: 100%;
+}
+
+.char-walking {
+    animation: walkCycle 0.15s infinite alternate;
+}
+
+@keyframes walkCycle {
+    0% { transform: translateY(0) rotate(-2deg); }
+    100% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.world-star {
+    position: absolute;
+    bottom: 25px;
+    font-size: 26px;
+    animation: starFloat 0.6s infinite alternate ease-height;
+    z-index: 40;
+}
+
+@keyframes starFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-12px) scale(1.1); }
+}
+
+/* --- POPUPS DE QUIZ --- */
+.quiz-box {
+    position: absolute;
+    top: 90px;
+    width: 90%;
+    max-width: 420px;
+    background-color: rgba(0, 0, 0, 0.92);
+    border: 4px solid #fff;
+    border-radius: 12px;
+    padding: 20px;
+    z-index: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#quiz-answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.quiz-opt {
+    width: 100%;
+    padding: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    background-color: #333;
+    color: #fff;
+    border: 2px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.quiz-opt:active {
+    background-color: var(--retro-pink);
+    border-color: #fff;
+}
+
+#quiz-text-input {
+    width: 100%;
+    padding: 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    border: 3px solid #fff;
+    background-color: #000;
+    color: #fff;
+    border-radius: 6px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.feedback-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffeb3b;
+    text-align: center;
+}
+
+/* --- TELA 3: INTERIOR DO CASTELO CORRIGIDO (MESMO FUNDO DO MARIO) --- */
+.bg-castle {
+    background: linear-gradient(to bottom, #5c94fc 0%, #b8e8fc 100%);
+}
+
+/* Reutilizando as colinas e o chão estilizadamente na perspectiva interna */
+.bg-castle .castle-perspective {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-castle .castle-wall-texture {
+    height: 60%;
+    background: linear-gradient(135deg, #a1db58 25%, transparent 25%), linear-gradient(225deg, #a1db58 25%, transparent 25%);
+    background-size: 80px 120px;
+    opacity: 0.35;
+    border-bottom: 8px solid #388e3c;
+}
+
+.bg-castle .castle-chess-floor {
+    height: 40%;
+    background-color: #4caf50;
+    background-image: linear-gradient(45deg, #388e3c 25%, transparent 25%, transparent 75%, #388e3c 75%, #388e3c), 
+                      linear-gradient(45deg, #388e3c 25%, #4caf50 25%, #4caf50 75%, #388e3c 75%, #388e3c);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+/* GALERIA HORIZONTAL FLUIDA */
+.gallery-scroller {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    height: 65vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 40px;
+    z-index: 10;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gallery-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.frame-portal {
+    width: 160px;
+    height: 220px;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+    border: 6px solid #fff;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.7), inset 0 0 15px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    transform: rotate(1deg);
+    transition: transform 0.2s;
+}
+
+.frame-portal:nth-child(even) {
+    transform: rotate(-1deg);
+}
+
+/* BLOCO DO FIM DA LISTA + BOTÃO MARIO */
+.end-gallery-block {
+    width: 240px;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.mario-red-btn {
+    background-color: var(--retro-red);
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    padding: 18px 24px;
+    border: 4px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 0 #a0100a, 0 8px 15px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.mario-red-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a0100a;
+}
+
+/* OVERLAY LIMPO/ESTÁTICO PARA AS LEMBRANÇAS */
+.photo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    background: #111;
+    border: 3px solid #444;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    border: 6px solid #fff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.modal-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    margin: 18px 0;
+    padding: 0 5px;
+}
+
+/* --- TELA 3.5: PORTA DOURADA --- */
+.door-narrative-box {
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.emotional-narrative {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+.gold-glow-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    background-color: #ffb300;
+    color: #000;
+    border: 3px solid #fff;
+    padding: 18px 22px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px var(--retro-gold);
+    cursor: pointer;
+}
+
+/* --- TELA 4: ÁREA DO CANO --- */
+.bg-mario-pipe {
+    background: linear-gradient(to bottom, #5c94fc 0%, #b8e8fc 100%);
+}
+
+.bg-mario-pipe .parallax-hills {
+    bottom: 120px;
+}
+
+#pipe-world {
+    position: absolute;
+    bottom: 120px;
+    width: 100vw;
+    height: 140px;
+}
+
+#mario-green-pipe {
+    position: absolute;
+    right: 18vw;
+    bottom: 0;
+    width: 75px;
+    height: 85px;
+    background-color: #00a800;
+    border: 4px solid #000;
+    box-shadow: inset -12px 0 0 #007000;
+}
+
+#mario-green-pipe::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -4px;
+    width: 83px;
+    height: 26px;
+    background-color: #00d800;
+    border: 4px solid #000;
+    box-shadow: inset -12px 0 0 #00a800;
+}
+
+/* --- TELA 5: PRISÃO DO VILÃO --- */
+.bg-boss-zone {
+    background: linear-gradient(to bottom, #2c003e 0%, #000000 100%);
+}
+
+#boss-world {
+    position: absolute;
+    bottom: 140px;
+    width: 100vw;
+    height: 160px;
+}
+
+.villain-sprite {
+    position: absolute;
+    left: 48vw;
+    bottom: 0;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    z-index: 45;
+}
+
+.speech-bubble {
+    position: absolute;
+    top: -95px;
+    width: 220px;
+    background-color: #fff;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 12px 12px 0;
+    border-style: solid;
+    border-color: #fff transparent;
+}
+
+.cage-structure {
+    position: absolute;
+    right: 12vw;
+    bottom: 0;
+    width: 75px;
+    height: 105px;
+    border: 4px solid #555;
+    background-color: rgba(26, 26, 26, 0.6);
+    z-index: 30;
+}
+
+.cage-bars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, 
+        transparent 0px, transparent 10px, 
+        #9e9e9e 10px, #616161 14px, transparent 14px, transparent 24px,
+        #9e9e9e 24px, #616161 28px, transparent 28px, transparent 38px,
+        #9e9e9e 38px, #616161 42px, transparent 42px
+    );
+}
+
+.rafael-inside-sprite {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- TELA 6: CLÍMAX CINEMATOGRÁFICO --- */
+.ken-burns-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cinematic-photo {
+    width: 88%;
+    max-width: 420px;
+    border: 6px solid #fff;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 2s ease-in-out, transform 4s ease-out;
+}
+
+.photo-active {
+    opacity: 1 !important;
+    transform: scale(1.03) !important;
+}
+
+.vignette-shadow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+    pointer-events: none;
+}
+
+.pixel-caption {
+    position: absolute;
+    bottom: 12%;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    color: #fff;
+    text-align: center;
+    width: 90%;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; color: var(--retro-gold); }
+}
+
+/* --- TELA 7: CARTA EMOCIONAL --- */
+.letter-deep-bg {
+    background: linear-gradient(135deg, #12001a 0%, #050008 100%);
+    justify-content: center;
+}
+
+.letter-viewport {
+    width: 90%;
+    max-width: 440px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.letter-paper {
+    width: 100%;
+    max-height: 50vh;
+    background-color: #fff;
+    color: #2c1a10;
+    padding: 22px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: bold;
+    overflow-y: auto;
+    text-align: left;
+    border-left: 5px solid var(--retro-pink);
+}
+
+/* CRONÓMETRO */
+#chronometer-container {
+    width: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gold-gradient-text {
+    font-size: 10px;
+    color: var(--retro-gold);
+    margin-bottom: 8px;
+}
+
+.ticker-grid {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #fff;
+}
+
+/* --- TELA 8: CONCLUSÃO RETRÔ --- */
+.terminal-box {
+    width: 85%;
+    max-width: 400px;
+    font-family: monospace;
+    background-color: #050505;
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 6px;
+    margin: auto;
+}
+
+.progress-track {
+    width: 100%;
+    height: 18px;
+    background-color: #222;
+    margin: 15px 0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#progress-loading-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #00e676;
+}
+
+#stats-board {
+    width: 85%;
+    max-width: 400px;
+    background: #111;
+    border: 3px solid var(--retro-gold);
+    padding: 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 2;
+    margin: auto;
+}
+
+#final-credits {
+    text-align: center;
+    margin: auto;
+}
+
+.blink {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    animation: flashText 1s infinite;
+}
+
+@keyframes flashText {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.sub-credits {
+    font-size: 14px;
+    color: #aaa;
+    margin: 15px 0 30px 0;
+}
+
+.title-love {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    color: var(--retro-pink);
+    text-shadow: 0 0 10px rgba(255,64,129,0.5);
+}
+
+/* --- CANVAS DE PARTÍCULAS --- */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    overflow: hidden;
+}
+
+.canvas-particle {
+    position: absolute;
+    opacity: 0.8;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-105vh) scale(1.2) rotate(360deg); opacity: 0; }
+}
+
+#cinema-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10000;
+    transition: opacity 0.4s ease;
+}
